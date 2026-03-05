@@ -1,0 +1,275 @@
+@import url('https://fonts.googleapis.com/css2?family=Cascadia+Mono:ital,wght@0,200..700;1,200..700&family=Fjalla+One&family=Kablammo&family=Matemasie&family=Playpen+Sans+Thai:wght@100..800&display=swap');
+
+*{
+    box-sizing: border-box;
+}
+body{
+    margin: 0;
+    font-family: "Cascadia Mono", sans-serif;
+
+}
+.logo h1{
+  font-family: "Kablammo", system-ui;
+  font-size: 34px;
+  color: #180f4A;
+
+}
+
+
+.navbar{
+    
+    display: flex;
+    flex-flow:row wrap;
+    height: 100px;
+    background: white;
+    justify-content:center;
+    align-items:center;
+    position: fixed;
+    width: 100%;
+}
+.logo{
+    flex:25%;
+   /* border: solid red*/
+    text-align:left;
+    margin-left: 5%;
+}
+.menu{
+    flex: 60%;
+    /*border: solid green*/
+    text-align: right;
+    padding: 20px;
+}
+.menu a{
+    color: #180f4A;
+    text-decoration: none;
+    font-size: 20px;
+    padding: 10px 5px;
+
+}
+.menu a:hover{
+    color: #FF00FF;
+    border-top: solid #180f4A; 
+
+}
+#botao{
+    background: #180f4A;
+    padding: 10px 15px;
+    color: aliceblue;
+    border-radius: 5px;
+    margin-right: 1%;
+    margin-left: 4%;
+
+}
+#afiliao{
+    background: #180f4A;
+    padding: 10px 15px;
+    color: aliceblue;
+    border-radius: 5px;
+    
+}
+#botao:hover{
+    border: none;
+    background: #FF00FF;
+
+}
+#afiliao:hover{
+    border: none;
+    background: #FF00FF;
+
+}
+/* header: usar layout flex com duas áreas */
+.header{
+    display:flex;
+    flex-wrap:wrap;
+    gap: 2rem;
+    padding: 2rem 5%;
+    align-items:center; /* centraliza verticalmente */
+    background:white;
+    padding-top: 100px;
+  /* evitar height fixa; deixa o conteúdo ajustar a altura */
+}
+
+/* texto/coluna da esquerda */
+.headline{
+  flex: 1 1 300px; /* cresce, encolhe, base 300px */
+   padding: 0; 
+   margin: 0;
+   color: #180f4A;
+}
+.headline p{
+    color: black;
+    text-align: left;
+}
+
+/* linha de imagens (colunas) */
+.images-row{
+  display:flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+/* cada coluna de imagem */
+.img-col{
+  flex: 1; /* duas colunas iguais */
+  border: 1px solid transparent; /* opcional só para ver limites durante dev */
+  overflow: hidden; /* evita que a imagem "vaze" da coluna */
+}
+
+/* regras importantes para as imagens */
+.img-col img{
+  display: block;    /* remove espaçamento em linha */
+  width: 100%;       /* ocupa a largura da coluna */
+  height: 300px;     /* controla altura desejada */
+  object-fit: cover; /* mantém proporção e corta excesso (usar contain se não quiser cortar) */
+}
+
+.contact-btn{
+    background: #c461c4;
+    color: rgb(15, 14, 15);
+    padding: 20px;
+    text-decoration: none;
+    border-radius: 20px;
+    text-transform: uppercase;
+    display: inline-block;
+}
+.contact-btn:hover{
+    background: #180f4A;
+    color: aliceblue;
+}
+section{
+    margin-top: 80px;
+    /*border:1px solid black*/
+    margin-right: 5%;
+    margin-left: 5%;
+    display: inline-block;
+    text-align: center;
+    padding: 5%;
+
+}
+section h2{
+    width: 100%;
+    font-size: 50px;
+    margin: 0;
+    font-family: "Fjalla One", sans-serif;
+    color: #180f4A;
+
+}
+.serviocs{
+    display: inline-block;
+    margin-top: 6%;
+
+}
+.card{
+    display: inline-block;
+    width:30% ;
+    padding: 20px;
+    margin: 1%;
+    border: 1px solid #c461c4;
+    border-radius: 10px;
+    margin-top: 5%;
+
+}
+.texto-oculto{
+    display: none;
+}
+.card:hover{
+    background-color: #c461c4;
+    color: aliceblue;
+    padding:40px;
+}
+.card:hover .card-text{
+    display: none;
+
+}
+.card:hover .texto-oculto{
+    display: block;
+}
+footer{
+    height: 400px;
+    margin-top: 100px;
+    background-image: linear-gradient(180deg,#180f4a, #090422,black);
+    text-align: center;
+    border: 5PX solid #c461c4;
+}
+.logo-footer{
+    padding: 100px;
+
+}
+.rodape{
+     font-family: "Kablammo", system-ui;
+  font-size: 34px;
+  color: white;
+
+}
+.whats{
+    position: fixed;
+    bottom: 5px;
+    right: 5px;
+    width: 50px;
+
+}
+
+/* ===== estilos para seção de contato (Opção A) ===== */
+.contato-secao{
+  padding: 3rem 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-top: 1px solid rgba(255,255,255,0.03);
+}
+
+.contato-secao h2{
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.contato-form{
+  max-width: 720px;
+  margin: 0.6rem 0 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.contato-form label{
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.contato-form input,
+.contato-form textarea{
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.02);
+  color: #fff;
+  font-size: 0.95rem;
+  outline: none;
+}
+.contato-form input:focus,
+.contato-form textarea:focus{
+  box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+  border-color: rgba(255,221,87,0.18);
+}
+
+.btn-submit{
+  margin-top: 0.5rem;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg,var(--accent),#ffc857);
+  border: none;
+  font-weight: 700;
+  color: var(--bg);
+  cursor: pointer;
+}
+.btn-submit:hover{ transform: translateY(-3px); }
+
+/* estilo do link botão (caso precise) */
+.btn-fale{
+  display: inline-block;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+

@@ -1,0 +1,171 @@
+/* estilo.css */
+/* Reset simples */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root{
+  --bg:#0f1724;
+  --card-shadow: 0 8px 24px rgba(2,6,23,0.6);
+  --accent: #ffdd57;
+  --muted: #d1d5db;
+  --container: 1100px;
+  font-family: Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body{
+  background: linear-gradient(180deg, var(--bg), #071029 120%);
+  color: #fff;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height: 1.45;
+  min-height: 100vh;
+}
+
+/* Layout container */
+.container{
+  width: min(94%, var(--container));
+  margin: 0 auto;
+  padding: 2.25rem 0;
+}
+
+/* Header */
+.site-header{
+  padding: 2.25rem 0 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.site-header h1{
+  font-size: 1.9rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.4rem;
+}
+.lead{
+  color: var(--muted);
+  margin-top: 0.35rem;
+}
+
+/* Grid */
+.grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.2rem;
+  margin-top: 1.8rem;
+  margin-bottom: 3rem;
+}
+
+/* Card */
+.card{
+  position: relative;
+  min-height: 320px;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: #111;
+  background-size: cover;
+  background-position: center;
+  box-shadow: var(--card-shadow);
+  transition: transform .35s cubic-bezier(.2,.9,.2,1), box-shadow .35s;
+  display: flex;
+  align-items: flex-end;
+  isolation: isolate;
+}
+
+/* gradient overlay for readability */
+.card::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(2,6,23,0.12) 0%, rgba(2,6,23,0.45) 50%, rgba(2,6,23,0.72) 100%);
+  z-index: 0;
+  transition: opacity .3s;
+}
+
+/* Card content */
+.card-body{
+  position: relative;
+  z-index: 1;
+  padding: 1.25rem;
+  color: #ffffff;
+  backdrop-filter: blur(0.6px);
+}
+.card-body h2{
+  font-size: 1.1rem;
+  margin-bottom: 0.45rem;
+}
+.card-body p{
+  color: rgba(255,255,255,0.92);
+  font-size: 0.95rem;
+  margin-bottom: 0.65rem;
+}
+.card-body .meta{
+  font-size: 0.82rem;
+  color: #e6e6e6cc;
+  margin-bottom: 0.8rem;
+}
+
+/* Button */
+.btn{
+  display: inline-block;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.06);
+  transition: background .2s, transform .2s;
+}
+.btn:hover{
+  transform: translateY(-3px);
+  background: linear-gradient(90deg,var(--accent), #ffc857);
+  color: #0b1220;
+  border-color: rgba(0,0,0,0.08);
+}
+
+/* Hover effect on card */
+.card:hover{
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(2,6,23,0.7);
+}
+.card:hover::before{
+  opacity: 0.05;
+}
+
+/* Footer */
+.site-footer{
+  border-top: 1px solid rgba(255,255,255,0.04);
+  padding: 1.2rem 0 3.2rem;
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+/* Responsive tweaks */
+@media (max-width: 520px){
+  .card{ min-height: 260px; border-radius: 10px; }
+  .site-header h1{ font-size: 1.4rem; }
+  .card-body h2{ font-size: 1rem; }
+}
+
+/* Accessibility: focus state for keyboard users */
+.card:focus-within{
+  outline: 3px solid rgba(255,221,87,0.12);
+  transform: translateY(-6px);
+}
+
+.botao{
+    background: #d1d5db;
+    text-decoration: none;
+    padding: 15px;
+    border-radius: 10px;
+    border: 2px solid black;
+    text-transform: uppercase;
+    color: #111;
+    text-align: center;
+    display: inline-block;
+    margin-left: 50%;
+    position: absolute;
+    right: 5%;
+    top: 5%;
+}
+.botao:hover{
+    background: palevioletred;
+}
+

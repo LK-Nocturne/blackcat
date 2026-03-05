@@ -1,0 +1,131 @@
+/* sobre.css — estilos para a página "Sobre Nós" */
+:root{
+  --bg: #071026;
+  --card-bg: rgba(255,255,255,0.03);
+  --muted: #c6d0da;
+  --accent: #ffd24a;
+  --container-width: 1100px;
+  --radius: 12px;
+  --text: #eaf2ff;
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body{
+  background: linear-gradient(180deg,var(--bg), #031028 140%);
+  color: var(--text);
+  -webkit-font-smoothing:antialiased;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* container */
+.container{
+  width: min(94%, var(--container-width));
+  margin: 0 auto;
+  padding: 1.6rem 0;
+}
+
+/* HEADER & HERO */
+.about-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 1rem;
+  padding: .6rem 0;
+}
+.logo{
+  font-weight:800;
+  text-decoration:none;
+  color:var(--text);
+  font-size:1.05rem;
+}
+.about-nav{ display:flex; gap: .6rem; align-items:center; }
+.nav-link{
+  color: var(--muted);
+  text-decoration:none; padding:.45rem .7rem; border-radius:999px;
+  font-weight:600; font-size:.95rem;
+}
+.about-cta{
+  background: linear-gradient(90deg,var(--accent), #ffc857);
+  color: #071026; padding:.5rem .8rem; border-radius:999px; text-decoration:none;
+  font-weight:800;
+}
+
+/* hero */
+.about-hero{
+  padding: 1.2rem 0 2rem;
+}
+.about-hero h1{
+  font-size:1.8rem; margin-bottom:.4rem; letter-spacing:-0.01em;
+}
+.hero-sub{ color: var(--muted); font-size:1rem; max-width: 70ch; }
+
+/* SECTIONS */
+.about-main{ padding-bottom: 2.2rem; }
+.about-section{ margin: 1.4rem 0; padding: 1rem; background: var(--card-bg); border-radius: var(--radius); border:1px solid rgba(255,255,255,0.02); }
+.about-section h2{ font-size:1.25rem; margin-bottom:.6rem; }
+.about-section p{ color: rgba(234,242,255,0.92); font-size:1rem; margin-bottom:.6rem; }
+
+/* grid info */
+.about-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 1rem; margin-top:.6rem; }
+.card-info{ padding:.9rem; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:10px; }
+.card-info h3{ margin-bottom:.4rem; }
+
+/* programas list */
+.program-list{ list-style: none; padding-left:0.6rem; }
+.program-list li{ margin-bottom:.45rem; }
+
+/* gallery */
+.gallery-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap: .7rem; margin-top:.6rem; }
+.gallery-item{ overflow:hidden; border-radius:10px; background:#041022; }
+.gallery-item img{ width:100%; height:220px; object-fit:cover; display:block; transition: transform .35s ease; }
+.gallery-item figcaption{ padding:.45rem; font-size:.9rem; color:var(--muted); }
+.gallery-item:hover img{ transform: scale(1.04); }
+
+/* equipe */
+.team-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: .9rem; margin-top:.6rem; }
+.team-card{ background: rgba(255,255,255,0.02); padding:.8rem; border-radius:10px; text-align:center; }
+.team-card img{ width:100%; height:300px; object-fit:cover; border-radius:8px; margin-bottom:.6rem; }
+
+/* listas de ajuda */
+.help-list{ display:grid; gap:.35rem; margin-top:.5rem; margin-left: 2%; }
+
+/* contato */
+.contact-section .muted, .about-section .muted{ color: var(--muted); }
+.contact-form{ display:grid; gap:.6rem; margin-top:.6rem; }
+.contact-form label{ font-size:.95rem; color: var(--muted); }
+.contact-form input, .contact-form textarea{
+  width:100%; padding:.65rem .75rem; border-radius:8px; border:1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.02); color: var(--text);
+}
+.contact-actions{ display:flex; gap:.6rem; margin-top:.5rem; align-items:center; }
+.about-btn-send{
+  padding:.6rem 1rem; border-radius:999px; border:none; font-weight:800;
+  background: linear-gradient(90deg,var(--accent), #ffc857); color:#071026; cursor:pointer;
+}
+.about-btn-back{
+  display:inline-block; padding:.5rem .9rem; text-decoration:none; background: rgba(255,255,255,0.03); color:var(--text); border-radius:999px;
+}
+
+/* FOOTER */
+.about-footer{ border-top:1px solid rgba(255,255,255,0.02); padding:1.2rem 0; text-align:center; color:var(--muted); }
+
+/* RESPONSIVE */
+@media (max-width: 900px){
+  .gallery-item img{ height:180px; }
+  .about-hero h1{ font-size:1.45rem; }
+}
+@media (max-width: 560px){
+  .gallery-grid{ grid-template-columns: 1fr; }
+  .about-top{ flex-direction:column; align-items:flex-start; gap:.6rem; }
+  .hero-sub{ max-width:100%; }
+  .team-card img{ height:180px; }
+}
+
+/* Acessibilidade / foco */
+a:focus, button:focus, input:focus, textarea:focus{ outline: 3px solid rgba(255,210,74,0.14); outline-offset:2px; }
+
+/* pequenas melhorias visuais */
+.muted{ color: var(--muted); font-size:.98rem; }
